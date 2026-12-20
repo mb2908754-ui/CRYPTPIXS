@@ -1,2 +1,0 @@
-# CRYPTPIXS
-Advanced Digital Steganography

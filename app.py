@@ -241,3 +241,11 @@ def too_large(_error):
 
 if __name__ == "__main__":
     app.run(host="127.0.0.1", port=int(os.getenv("PORT", "5000")), debug=os.getenv("FLASK_DEBUG") == "1")
+    from flask import send_file
+
+@app.route('/download/<filename>')
+def download_file(filename):
+    return send_file(
+        filename,
+        as_attachment=True
+    )

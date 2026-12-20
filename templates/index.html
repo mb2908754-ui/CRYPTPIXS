@@ -101,7 +101,28 @@
   <script>
     
 </script>
-  <script>const imageInput = document.getElementById("coverInput");
+  <script>
+    const secretInput =
+    document.getElementById("secretInput");
+
+const secretName =
+    document.getElementById("secretName");
+
+secretInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (file) {
+        secretName.textContent = file.name;
+        console.log("Secret file selected:", file.name);
+    } else {
+        secretName.textContent = "No file selected";
+    }
+
+});
+  </script>
+    <script>
+const imageInput = document.getElementById("coverInput");
 const imagePreview = document.getElementById("coverPreview");
 const coverName = document.getElementById("coverName");
 
@@ -128,6 +149,8 @@ imageInput.addEventListener("change", function() {
     imagePreview.style.display = "block";
 
 });
+  </script>
+  <script>
 const encodedInput =
     document.getElementById("encodedInput");
 

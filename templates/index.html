@@ -69,6 +69,12 @@
           <label class="dropzone single" for="encodedInput">
             <span class="upload-symbol">◈</span><strong>Encoded PNG image</strong><small>Select the image created by CRYPTPIX</small>
             <span class="file-name" id="encodedName">No image selected</span>
+            <img id="encodedPreview"
+     style="display:none;
+     max-width:100%;
+     max-height:250px;
+     margin-top:15px;
+     object-fit:contain;">
             <input id="encodedInput" name="encoded" type="file" accept=".png,image/png" required>
           </label>
           <label class="field-label" for="decodePassword">Decryption password</label>
@@ -127,6 +133,31 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
     });
+
+});
+</script>
+  <script>
+const encodedInput =
+    document.getElementById("encodedInput");
+
+const encodedName =
+    document.getElementById("encodedName");
+
+const encodedPreview =
+    document.getElementById("encodedPreview");
+
+encodedInput.addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (file) {
+        encodedName.textContent = file.name;
+
+        encodedPreview.src =
+            URL.createObjectURL(file);
+
+        encodedPreview.style.display = "block";
+    }
 
 });
 </script>

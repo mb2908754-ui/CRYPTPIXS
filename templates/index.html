@@ -163,13 +163,16 @@ encodedInput.addEventListener("change", function() {
 </script>
 </body>
 </html>
-<img id="imagePreview"
+<img id="coverPreview"
      style="max-width:300px; display:none;">
 <script>
-const imageInput = document.getElementById("imageInput");
-const imagePreview = document.getElementById("imagePreview");
+const imageInput =
+document.getElementById("coverInput");
 
-imageInput.addEventListener("change", function() {
+const imagePreview =
+document.getElementById("coverPreview");
+
+imageInput.addEventListener("change", function () {
 
     const file = this.files[0];
 

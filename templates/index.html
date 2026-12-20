@@ -109,6 +109,27 @@
     });
 })();
 </script>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const secretInput =
+        document.getElementById("secretInput");
+
+    const secretName =
+        document.getElementById("secretName");
+
+    secretInput.addEventListener("change", function () {
+
+        if (this.files.length > 0) {
+            secretName.textContent = this.files[0].name;
+        } else {
+            secretName.textContent = "No file selected";
+        }
+
+    });
+
+});
+</script>
 </body>
 </html>
 <img id="imagePreview"
@@ -128,3 +149,4 @@ imageInput.addEventListener("change", function() {
 
 });
 </script>
+
